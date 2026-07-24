@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rootz-global/origin",
+  "version": "0.1.0",
+  "description": "SEC-signed profiles for 8,000+ US public companies from EDGAR filings. Token-efficient.",
+  "websiteUrl": "https://origin.rootz.global",
+  "repository": {
+    "url": "https://github.com/rootz-global/mcp-servers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://origin.rootz.global/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "operator": "Rootz Corp",
+      "provenance": "Records are Ed25519-signed with verifiable origin; MCP RESULTS/resources are signed, tool DEFINITIONS are never signed (signed tool defs get flagged as prompt injection).",
+      "verification": {
+        "resources": "resources/list + resources/read return signed records; resources/subscribe emits notifications/resources/updated on change",
+        "verify_tool": "verify_claim tool returns {signed, origin_chain, measurements}"
+      },
+      "tools": 9,
+      "attestation": {
+        "records": "cryptographic provenance from SEC EDGAR"
+      }
+    }
+  }
+}

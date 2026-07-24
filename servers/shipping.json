@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rootz-global/shipping",
+  "version": "0.1.0",
+  "description": "Signed global shipping & commodity data: oil, LNG, grain, sanctions, fleet, emissions.",
+  "websiteUrl": "https://ship.rootz.global",
+  "repository": {
+    "url": "https://github.com/rootz-global/mcp-servers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ship.rootz.global/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "operator": "Rootz Corp",
+      "provenance": "Records are Ed25519-signed with verifiable origin; MCP RESULTS/resources are signed, tool DEFINITIONS are never signed (signed tool defs get flagged as prompt injection).",
+      "verification": {
+        "resources": "resources/list + resources/read return signed records; resources/subscribe emits notifications/resources/updated on change",
+        "verify_tool": "verify_claim tool returns {signed, origin_chain, measurements}"
+      },
+      "tools": 12,
+      "attestation": {
+        "chain": "polygon",
+        "address": "0x661ca9d781d364c778653c3f350a759b17c38257"
+      }
+    }
+  }
+}

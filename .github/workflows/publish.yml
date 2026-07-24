@@ -1,0 +1,41 @@
+name: Publish to MCP Registry
+
+# Publishes the Rootz MCP servers to the official Model Context Protocol registry
+# using GitHub Actions OIDC (no secrets, no DNS). The io.github.rootz-global/*
+# namespace is granted automatically because this workflow runs in the rootz-global org.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['servers/*.json']
+
+permissions:
+  id-token: write   # required for github-oidc login
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mcp-publisher
+        run: |
+          curl -sSL -o mp.tar.gz \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.0/mcp-publisher_linux_amd64.tar.gz
+          tar -xzf mp.tar.gz
+          chmod +x mcp-publisher
+          ./mcp-publisher --help >/dev/null 2>&1 || true
+
+      - name: Authenticate (GitHub OIDC)
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish all servers
+        run: |
+          set -e
+          for f in servers/*.json; do
+            echo "==== publishing $f ===="
+            ./mcp-publisher publish "$f"
+          done
+          echo "All Rootz MCP servers published."
